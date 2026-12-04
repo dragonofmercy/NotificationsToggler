@@ -45,7 +45,7 @@ const TogglerPanel = () => {
                         {group.items.map((item) => (
                             <div key={item.name} className={styles.row} onClick={() => setVisible(item.name, !item.visible)}>
                                 <div className={styles.checkbox}>
-                                    {item.visible && <img src="Media/Glyphs/Checkmark.svg" className={styles.checkmark} />}
+                                    {item.visible && <div className={styles.checkmark} style={{ maskImage: "url(Media/Glyphs/Checkmark.svg)" }} />}
                                 </div>
                                 <img src={item.icon} className={styles.icon} />
                                 <div className={styles.label}>{translate(`Notifications.TITLE[${item.name}]`, item.name) ?? item.name}</div>

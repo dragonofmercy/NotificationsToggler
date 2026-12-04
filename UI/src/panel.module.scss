@@ -47,17 +47,24 @@
     }
 }
 
+$check: rgba(255, 255, 255, 0.75);
+
 .checkbox {
     width: 20rem;
     height: 20rem;
     margin-right: 10rem;
-    border: 2rem solid rgba(255, 255, 255, 0.7);
+    border: 2rem solid $check;
     border-radius: 3rem;
 }
 
+// The game glyph is black: used as a mask (image set inline, webpack cannot resolve game URLs) so the check takes the border color.
 .checkmark {
     width: 100%;
     height: 100%;
+    background-color: $check;
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
 }
 
 .icon {
