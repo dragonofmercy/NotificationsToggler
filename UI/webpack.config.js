@@ -58,7 +58,8 @@ module.exports = {
               modules: {
                 auto: true,
                 exportLocalsConvention: "camelCase",
-                localIdentName: "[local]_[hash:base64:3]",
+                // Prefixed with the mod id: every mod built from this template hashes "panel.module.scss" + class name the same way, so their classes collided in game.
+                localIdentName: `${MOD.id}_[local]_[hash:base64:3]`,
               },
             },
           },
