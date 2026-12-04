@@ -1,0 +1,66 @@
+import { ModRegistrar } from "cs2/modding";
+import { useValue } from "cs2/api";
+import { useLocalization } from "cs2/l10n";
+import { FloatingButton, Panel, Scrollable, Tooltip } from "cs2/ui";
+import buttonIcon from "images/icon.svg";
+import { Item, items$, open$, setVisible, toggle } from "bindings";
+import styles from "./panel.module.scss";
+
+const TITLE = "Notifications Toggler";
+
+const ToggleButton = () => {
+    const open = useValue(open$);
+    // The tooltip is anchored on a plain div: the floating button's own tooltipLabel shows nothing in the top-left strip.
+    return (
+        <Tooltip tooltip={TITLE} direction="down" delayTime={250}>
+            <div>
+                <FloatingButton src={buttonIcon} selected={open} onSelect={toggle} />
+            </div>
+        </Tooltip>
+    );
+};
+
+const TogglerPanel = () => {
+    const open = useValue(open$);
+    const items = useValue(items$);
+    const { translate } = useLocalization();
+    if (!open)
+        return null;
+
+    // Items arrive sorted by group.
+    const groups: { label: string; items: Item[] }[] = [];
+    for (const item of items) {
+        if (groups.length === 0 || groups[groups.length - 1].label !== item.group)
+            groups.push({ label: item.group, items: [] });
+        groups[groups.length - 1].items.push(item);
+    }
+
+    return (
+        <Panel className={styles.panel} header={TITLE} onClose={toggle}>
+            <Scrollable className={styles.list} vertical trackVisibility="scrollable">
+                {groups.map((group) => (
+                    <div key={group.label} className={styles.group}>
+                        {/* Category names are C# enum names: "AirPollution" -> "Air Pollution". */}
+                        <div className={styles.groupLabel}>{group.label.replace(/([a-z])([A-Z])/g, "$1 $2")}</div>
+                        {group.items.map((item) => (
+                            <div key={item.name} className={styles.row} onClick={() => setVisible(item.name, !item.visible)}>
+                                <div className={styles.checkbox}>
+                                    {item.visible && <img src="Media/Glyphs/Checkmark.svg" className={styles.checkmark} />}
+                                </div>
+                                <img src={item.icon} className={styles.icon} />
+                                <div className={styles.label}>{translate(`Notifications.TITLE[${item.name}]`, item.name) ?? item.name}</div>
+                            </div>
+                        ))}
+                    </div>
+                ))}
+            </Scrollable>
+        </Panel>
+    );
+};
+
+const register: ModRegistrar = (moduleRegistry) => {
+    moduleRegistry.append("GameTopLeft", ToggleButton);
+    moduleRegistry.append("Game", TogglerPanel);
+};
+
+export default register;
