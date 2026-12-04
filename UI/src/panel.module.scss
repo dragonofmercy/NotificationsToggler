@@ -1,14 +1,25 @@
+// Stretched between the top-left buttons and the bottom toolbar; the list takes what is left under the header.
 .panel {
     position: fixed;
     left: 16rem;
-    top: 140rem;
+    top: 64rem;
+    bottom: 150rem;
     width: 340rem;
+    display: flex;
+    flex-direction: column;
     pointer-events: auto;
 }
 
-// Leaves room for the bottom toolbar on a 1080rem-high screen.
+.content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
 .list {
-    max-height: 720rem;
+    flex: 1;
+    min-height: 0;
     padding: 8rem 12rem;
 }
 

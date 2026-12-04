@@ -36,7 +36,7 @@ const TogglerPanel = () => {
     }
 
     return (
-        <Panel className={styles.panel} header={TITLE} onClose={toggle}>
+        <Panel className={styles.panel} contentClassName={styles.content} header={TITLE} onClose={toggle}>
             <Scrollable className={styles.list} vertical trackVisibility="scrollable">
                 {groups.map((group) => (
                     <div key={group.label} className={styles.group}>
