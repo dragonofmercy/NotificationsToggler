@@ -15,7 +15,11 @@ A button in the top-left corner opens a panel that lists every notification type
 * The choice is saved and applied again each time a city is loaded
 * Hiding an icon only changes what is drawn on the map, the problem itself is still there
 * Placement errors shown while building, map markers and icons that belong to an info view are not listed
-* Notification and group names use the language of the game</LongDescription>
+* Notification and group names use the language of the game
+
+### AI disclaimer
+
+This mod is developed with the help of Claude Code, an AI coding assistant. I decide what gets built and review the changes, and every feature is tested by hand by me before it is released.</LongDescription>
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
 	<!--Screenshot, can be set multiple times-->
