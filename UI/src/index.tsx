@@ -8,6 +8,27 @@ import styles from "./panel.module.scss";
 
 const TITLE = "Notifications Toggler";
 
+// Group titles reuse texts the game already ships in every language. Keys are the IconCategory names sent by the C# side.
+const GROUP_KEYS: Record<string, string> = {
+    Healthcare: "Glossary.SECTION_TITLE[Healthcare]",
+    FireRescue: "Infoviews.INFOVIEW[FireRescue]",
+    Police: "Infoviews.INFOVIEW[Police]",
+    Water: "Infoviews.INFOVIEW[WaterPipes]",
+    Electricity: "Infoviews.INFOVIEW[Electricity]",
+    Garbage: "Infoviews.INFOVIEW[Garbage]",
+    Road: "Infoviews.INFOVIEW[Roads]",
+    Track: "Editor.ASSET_CATEGORY_TITLE[Tracks]",
+    Transport: "Infoviews.INFOVIEW[Transport]",
+    Disaster: "Glossary.CATEGORY[Disasters]",
+    Zoning: "Glossary.CATEGORY[Zones]",
+    AirPollution: "Infoviews.INFOVIEW[AirPollution]",
+    NoisePollution: "Infoviews.INFOVIEW[NoisePollution]",
+    GroundPollution: "Infoviews.INFOVIEW[GroundPollution]",
+    LandValue: "Infoviews.INFOVIEW[LandValue]",
+    Level: "SelectedInfoPanel.LEVEL",
+    Other: "Options.TAB[Misc]",
+};
+
 const ToggleButton = () => {
     const open = useValue(open$);
     // The tooltip is anchored on a plain div: the floating button's own tooltipLabel shows nothing in the top-left strip.
@@ -40,8 +61,8 @@ const TogglerPanel = () => {
             <Scrollable className={styles.list} vertical trackVisibility="scrollable">
                 {groups.map((group) => (
                     <div key={group.label} className={styles.group}>
-                        {/* Category names are C# enum names: "AirPollution" -> "Air Pollution". */}
-                        <div className={styles.groupLabel}>{group.label.replace(/([a-z])([A-Z])/g, "$1 $2")}</div>
+                        {/* Fallback for a category the game adds later: "AirPollution" -> "Air Pollution". */}
+                        <div className={styles.groupLabel}>{translate(GROUP_KEYS[group.label]) ?? group.label.replace(/([a-z])([A-Z])/g, "$1 $2")}</div>
                         {group.items.map((item) => (
                             <div key={item.name} className={styles.row} onClick={() => setVisible(item.name, !item.visible)}>
                                 <div className={styles.checkbox}>
