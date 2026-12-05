@@ -3,7 +3,7 @@ import { useValue } from "cs2/api";
 import { useLocalization } from "cs2/l10n";
 import { FloatingButton, Panel, Scrollable, Tooltip } from "cs2/ui";
 import buttonIcon from "images/icon.svg";
-import { Item, items$, open$, setVisible, toggle } from "bindings";
+import { Item, items$, open$, toggle, toggleVisible } from "bindings";
 import styles from "./panel.module.scss";
 
 const TITLE = "Notifications Toggler";
@@ -67,7 +67,7 @@ const TogglerPanel = () => {
                     <div key={group.label} className={styles.group}>
                         <div className={styles.groupLabel}>{translate(GROUP_KEYS[group.label] ?? group.label, fallback) ?? fallback}</div>
                         {group.items.map((item) => (
-                            <div key={item.name} className={styles.row} onClick={() => setVisible(item.name, !item.visible)}>
+                            <div key={item.name} className={styles.row} onClick={() => toggleVisible(item.name)}>
                                 <div className={styles.checkbox}>
                                     {item.visible && <div className={styles.checkmark} style={{ maskImage: "url(Media/Glyphs/Checkmark.svg)" }} />}
                                 </div>

@@ -44,7 +44,7 @@ namespace NotificationsToggler.UI
             AddBinding(m_Open = new ValueBinding<bool>(Group, "open", false));
             AddBinding(m_ItemsBinding = new RawValueBinding(Group, "items", WriteItems));
             AddBinding(new TriggerBinding(Group, "toggle", () => m_Open.Update(!m_Open.value)));
-            AddBinding(new TriggerBinding<string, bool>(Group, "setVisible", SetVisible));
+            AddBinding(new TriggerBinding<string>(Group, "toggleVisible", ToggleVisible));
         }
 
         // Prefab enabled states do not survive a load (the component is serialized as enabled): reapply every time.
@@ -60,7 +60,7 @@ namespace NotificationsToggler.UI
                     foreach (var entity in entities)
                     {
                         // Icons disabled by default belong to infoviews, which enable and disable them themselves.
-                        if (!m_PrefabSystem.TryGetPrefab<NotificationIconPrefab>(entity, out var prefab) || !prefab.m_EnabledByDefault)
+                        if (!m_PrefabSystem.TryGetPrefab<NotificationIconPrefab>(entity, out var prefab) || !prefab.m_EnabledByDefault || !EntityManager.HasComponent<NotificationIconDisplayData>(entity))
                             continue;
                         // Placement errors and map markers are not city notifications.
                         if ((prefab.TryGet<ToolError>(out var error) && error.m_TemporaryOnly) || prefab.Has<BuildingMarker>() || prefab.Has<MarkerMarker>() || prefab.Has<TransportStopMarker>() || prefab.Has<VehicleMarker>())
@@ -84,14 +84,14 @@ namespace NotificationsToggler.UI
             m_ItemsBinding.Update();
         }
 
-        private void SetVisible(string name, bool visible)
+        // Flipped here, not in the UI: two quick clicks would otherwise send the same value twice.
+        private void ToggleVisible(string name)
         {
             var index = m_Items.FindIndex(item => item.Name == name);
             if (index < 0)
                 return;
-            if (visible)
-                m_Hidden.Remove(name);
-            else
+            var visible = m_Hidden.Remove(name);
+            if (!visible)
                 m_Hidden.Add(name);
             EntityManager.SetComponentEnabled<NotificationIconDisplayData>(m_Items[index].Entity, visible);
             RefreshIcons();
@@ -104,7 +104,7 @@ namespace NotificationsToggler.UI
             }
         }
 
-        // Same calls as the game's debug panel, plus the texture array: it only holds the icons enabled when it was built.
+        // RecalculateClusters is what the game's debug panel calls. DisplayDataUpdated drops the icon texture array, which only holds the icons enabled when it was built, so the game rebuilds it.
         private void RefreshIcons()
         {
             World.GetOrCreateSystemManaged<IconClusterSystem>().RecalculateClusters();

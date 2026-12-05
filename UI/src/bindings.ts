@@ -13,4 +13,4 @@ export const open$ = bindValue<boolean>(GROUP, "open", false);
 export const items$ = bindValue<Item[]>(GROUP, "items", []);
 
 export const toggle = () => trigger(GROUP, "toggle");
-export const setVisible = (name: string, visible: boolean) => trigger(GROUP, "setVisible", name, visible);
+export const toggleVisible = (name: string) => trigger(GROUP, "toggleVisible", name);

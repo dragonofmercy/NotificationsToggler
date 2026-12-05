@@ -69,7 +69,10 @@
 	</ItemGroup>
 
 	<Target Name="DeployUI" AfterTargets="DeployWIP">
+		<!-- Publishing: always from a fresh UI build, never from whatever UI/dist holds. -->
+		<Exec Condition="'$(ModPublisherCommand)' != ''" Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)\UI" />
 		<ItemGroup><UIFiles Include="$(MSBuildProjectDirectory)\UI\dist\**\*.*" /></ItemGroup>
+		<Error Condition="'@(UIFiles)' == '' And '$(ModPublisherCommand)' != ''" Text="UI/dist is empty: the mod would be published without its UI" />
 		<Warning Condition="'@(UIFiles)' == ''" Text="UI/dist is empty: run npm run build in UI first" />
 		<Copy SourceFiles="@(UIFiles)" DestinationFiles="@(UIFiles->'$(DeployDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
 	</Target>
