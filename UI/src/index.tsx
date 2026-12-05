@@ -60,10 +60,12 @@ const TogglerPanel = () => {
     return (
         <Panel className={styles.panel} contentClassName={styles.content} header={TITLE} onClose={toggle}>
             <Scrollable className={styles.list} vertical trackVisibility="scrollable">
-                {groups.map((group) => (
+                {groups.map((group) => {
+                    // Fallback for a category the game adds later: "AirPollution" -> "Air Pollution".
+                    const fallback = group.label.replace(/([a-z])([A-Z])/g, "$1 $2");
+                    return (
                     <div key={group.label} className={styles.group}>
-                        {/* Fallback for a category the game adds later: "AirPollution" -> "Air Pollution". */}
-                        <div className={styles.groupLabel}>{translate(GROUP_KEYS[group.label]) ?? group.label.replace(/([a-z])([A-Z])/g, "$1 $2")}</div>
+                        <div className={styles.groupLabel}>{translate(GROUP_KEYS[group.label] ?? group.label, fallback) ?? fallback}</div>
                         {group.items.map((item) => (
                             <div key={item.name} className={styles.row} onClick={() => setVisible(item.name, !item.visible)}>
                                 <div className={styles.checkbox}>
@@ -74,7 +76,8 @@ const TogglerPanel = () => {
                             </div>
                         ))}
                     </div>
-                ))}
+                    );
+                })}
             </Scrollable>
         </Panel>
     );
