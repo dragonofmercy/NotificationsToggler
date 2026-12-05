@@ -19,6 +19,12 @@ dotnet build NotificationsToggler.csproj -c Release
 
 The first command builds the UI into `UI/dist`. The second builds the mod and copies it, with the UI, to the local mods folder of the game.
 
+## AI disclaimer
+
+This mod is developed with the help of [Claude Code](https://claude.com/claude-code),
+an AI coding assistant. I decide what gets built and review the changes, and every
+feature is tested by hand by me before it is released.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
