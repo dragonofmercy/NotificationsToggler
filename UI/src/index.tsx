@@ -11,7 +11,7 @@ const TITLE = "Notifications Toggler";
 // Group titles reuse texts the game already ships in every language. Keys are the IconCategory names sent by the C# side.
 const GROUP_KEYS: Record<string, string> = {
     Healthcare: "Glossary.SECTION_TITLE[Healthcare]",
-    FireRescue: "Infoviews.INFOVIEW[FireRescue]",
+    FireRescue: "SelectedInfoPanel.FIRE_TITLE",
     Police: "Infoviews.INFOVIEW[Police]",
     Water: "Infoviews.INFOVIEW[WaterPipes]",
     Electricity: "Infoviews.INFOVIEW[Electricity]",
@@ -26,7 +26,8 @@ const GROUP_KEYS: Record<string, string> = {
     GroundPollution: "Infoviews.INFOVIEW[GroundPollution]",
     LandValue: "Infoviews.INFOVIEW[LandValue]",
     Level: "SelectedInfoPanel.LEVEL",
-    Other: "Options.TAB[Misc]",
+    // The game has no "Other" text: this one comes from Mod.cs.
+    Other: "NotificationsToggler.Other",
 };
 
 const ToggleButton = () => {
