@@ -29,12 +29,11 @@ This mod is developed with the help of Claude Code, an AI coding assistant. I de
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.0.1" />
+	<ModVersion Value="1.0.2" />
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.7.*" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
-	<ChangeLog>* Fix - Two quick clicks on a row now toggle it twice
-* Fix - A notification type added without display data by another mod or a game update no longer empties the list</ChangeLog>
+	<ChangeLog>* Compatibility with game version 1.7</ChangeLog>
 	<!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 	<ExternalLink Type="github" Url="https://github.com/dragonofmercy/NotificationsToggler" />
 </Publish>
