@@ -31,7 +31,7 @@ This mod is developed with the help of Claude Code, an AI coding assistant. I de
 	<!--Version of the mod-->
 	<ModVersion Value="1.0.1" />
 	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.6.*" />
+	<GameVersion Value="1.7.*" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<ChangeLog>* Fix - Two quick clicks on a row now toggle it twice
 * Fix - A notification type added without display data by another mod or a game update no longer empties the list</ChangeLog>
